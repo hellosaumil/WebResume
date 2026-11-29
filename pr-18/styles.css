@@ -386,8 +386,8 @@ body.dark-mode.show-page-preview .resume-page:hover {
   align-items: center;
   /* Center align items vertically */
   border-bottom: 2px solid var(--primary-color);
-  padding-bottom: 8px;
-  margin-bottom: 8px;
+  padding-bottom: 4px;
+  margin-bottom: 4px;
 }
 
 .name {
@@ -462,7 +462,7 @@ body.dark-mode.show-page-preview .resume-page:hover {
 .contact-grid {
   display: grid;
   column-gap: 12px;
-  row-gap: 4px;
+  row-gap: 1px;
   width: 100%;
   max-width: 100%;
 }
@@ -476,15 +476,19 @@ body.dark-mode.show-page-preview .resume-page:hover {
 }
 
 .start-date {
-  margin-top: 8px;
+  margin-top: 2px;
   font-weight: 400;
   color: #000000;
+}
+
+body.dark-mode .start-date {
+  color: var(--text-color);
 }
 
 #field-phone,
 #field-location {
   grid-column: 1;
-  justify-self: start;
+  justify-self: end;
 }
 
 #field-website,
@@ -1487,7 +1491,7 @@ body.dark-mode .dev-inspector-tooltip .tooltip-row {
   .start-date {
     font-weight: 400;
     color: #000000;
-    margin-top: 8px;
+    margin-top: 2px;
 }
 
   /* Contact grid - make items wrap */
