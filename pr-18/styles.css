@@ -451,7 +451,6 @@ body.dark-mode.show-page-preview .resume-page:hover {
   flex-direction: column;
   align-items: flex-end;
   gap: 1px;
-  font-family: 'Space Grotesk', sans-serif;
   font-size: 8pt;
   /* Body Level */
   color: var(--text-light);
@@ -474,6 +473,12 @@ body.dark-mode.show-page-preview .resume-page:hover {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.start-date {
+  margin-top: 8px;
+  font-weight: 400;
+  color: #000000;
 }
 
 #field-phone,
@@ -790,6 +795,21 @@ code {
 
 .project-title {
   color: var(--text-color);
+}
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.project-date {
+  color: var(--text-light);
+  text-align: right;
+  white-space: nowrap;
+  font-size: 8pt;
+  font-weight: 300;
 }
 
 /* Publications */
@@ -1292,9 +1312,11 @@ body.dark-mode .attribution code {
 
   .bullet-list li::before,
   .compact-list li::before {
-    content: "• " !important;
+    content: "•" !important;
     position: static !important;
-    display: inline !important;
+    display: inline-block !important;
+    width: 10px !important;
+    text-indent: 0 !important;
     margin: 0 !important;
   }
 
@@ -1463,9 +1485,9 @@ body.dark-mode .dev-inspector-tooltip .tooltip-row {
   }
 
   .start-date {
-    font-weight: 500;
-    color: var(--text-color);
-    margin-top: 4px;
+    font-weight: 400;
+    color: #000000;
+    margin-top: 8px;
 }
 
   /* Contact grid - make items wrap */
@@ -1783,7 +1805,6 @@ body.dark-mode .dev-inspector-tooltip .tooltip-row {
 #field-website a {
   color: #555555 !important; /* Fallback */
   color: var(--text-light) !important;
-  font-family: 'Space Grotesk', sans-serif !important;
   font-size: 8pt !important;
   font-weight: 300 !important;
   text-decoration: underline !important; /* Underline by default */
@@ -1792,9 +1813,11 @@ body.dark-mode .dev-inspector-tooltip .tooltip-row {
   font-style: normal !important;
 }
 
-/* 2. Specific Exception for Phone Number (No Underline) */
+/* 2. Specific Exception for Phone Number (Space Grotesk, No Underline) */
+#field-phone,
 #field-phone a,
 #field-phone a:hover {
+  font-family: 'Space Grotesk', sans-serif !important;
   text-decoration: none !important;
 }
 
