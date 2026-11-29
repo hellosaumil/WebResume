@@ -364,6 +364,7 @@ document.addEventListener('DOMContentLoaded', function () {
       lines.forEach(line => {
         const trimmed = line.trim();
         if (trimmed.startsWith('### ')) data.title = trimmed.replace('### ', '').trim();
+        else if (trimmed.startsWith('#### ')) data.date = trimmed.replace('#### ', '').trim();
         else if (trimmed.startsWith('##### ')) data.tech = trimmed.replace('##### ', '').replace(/^\*(.*)\*$/, '$1').trim();
         else if (trimmed.startsWith('- ')) data.content.push(trimmed);
       });
@@ -381,7 +382,10 @@ document.addEventListener('DOMContentLoaded', function () {
         .join('');
 
       div.innerHTML = `
-        <div class="project-title title-1" contenteditable="true">${parseMarkdownLinks(proj.title || '')}</div>
+        <div class="project-header">
+          <div class="project-title title-1" contenteditable="true">${parseMarkdownLinks(proj.title || '')}</div>
+          ${proj.date ? `<span class="project-date body-text" contenteditable="true">${proj.date}</span>` : ''}
+        </div>
         <div class="tech-stack title-3-italic" contenteditable="true">${proj.tech || ''}</div>
         <ul class="bullet-list">
           ${bullets}
