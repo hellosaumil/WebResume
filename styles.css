@@ -709,6 +709,24 @@ body.dark-mode .start-date {
   color: var(--text-color);
 }
 
+.compact-list li.pub-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.pub-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.pub-date {
+  color: var(--text-light);
+  text-align: right;
+  white-space: nowrap;
+}
+
 /* Inline Code */
 code {
   font-family: 'Space Grotesk', sans-serif;
@@ -1330,6 +1348,16 @@ body.dark-mode .attribution code {
     margin: 0 !important;
   }
 
+  .compact-list li.pub-item {
+    display: flex !important;
+    text-indent: 0 !important;
+  }
+
+  .compact-list li.pub-item::before {
+    margin-left: -10px !important;
+    flex-shrink: 0 !important;
+  }
+
   /* Ensure name and education right-column elements flow inline with whitespace */
   .name {
     display: inline-block !important;
@@ -1876,6 +1904,7 @@ h2.section-title {
 .edu-date,
 .exp-date,
 .project-date,
+.pub-date,
 .location-text {
   font-size: 8pt !important;
   font-weight: 300 !important;
