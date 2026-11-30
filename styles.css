@@ -386,8 +386,8 @@ body.dark-mode.show-page-preview .resume-page:hover {
   align-items: center;
   /* Center align items vertically */
   border-bottom: 2px solid var(--primary-color);
-  padding-bottom: 8px;
-  margin-bottom: 8px;
+  padding-bottom: 4px;
+  margin-bottom: 4px;
 }
 
 .name {
@@ -451,7 +451,6 @@ body.dark-mode.show-page-preview .resume-page:hover {
   flex-direction: column;
   align-items: flex-end;
   gap: 1px;
-  font-family: 'Space Grotesk', sans-serif;
   font-size: 8pt;
   /* Body Level */
   color: var(--text-light);
@@ -462,7 +461,8 @@ body.dark-mode.show-page-preview .resume-page:hover {
 
 .contact-grid {
   display: grid;
-  row-gap: 4px;
+  column-gap: 12px;
+  row-gap: 1px;
   width: 100%;
   max-width: 100%;
 }
@@ -475,32 +475,55 @@ body.dark-mode.show-page-preview .resume-page:hover {
   text-overflow: ellipsis;
 }
 
-.contact-item:nth-child(1) {
-  /* Phone - top left */
-  grid-column: 1;
-  grid-row: 1;
-  justify-self: start;
+.start-date {
+  margin-top: 2px;
+  font-weight: 400;
+  color: #000000;
 }
 
-.contact-item:nth-child(2) {
-  /* Email - top right */
-  grid-column: 2;
-  grid-row: 1;
+body.dark-mode .start-date {
+  color: var(--text-color);
+}
+
+#field-phone,
+#field-location {
+  grid-column: 1;
   justify-self: end;
 }
 
-.contact-item:nth-child(3) {
-  /* Location - bottom left */
-  grid-column: 1;
-  grid-row: 2;
-  justify-self: start;
+#field-website,
+#field-email,
+#field-linkedin {
+  grid-column: 2;
+  justify-self: end;
 }
 
-.contact-item:nth-child(4) {
-  /* LinkedIn - bottom right */
-  grid-column: 2;
+#field-website:empty {
+  display: none;
+}
+
+#field-website {
+  grid-row: 1;
+}
+
+#field-phone,
+#field-email {
   grid-row: 2;
-  justify-self: end;
+}
+
+#field-location,
+#field-linkedin {
+  grid-row: 3;
+}
+
+.contact-grid:not(:has(#field-website:not(:empty))) #field-phone,
+.contact-grid:not(:has(#field-website:not(:empty))) #field-email {
+  grid-row: 1;
+}
+
+.contact-grid:not(:has(#field-website:not(:empty))) #field-location,
+.contact-grid:not(:has(#field-website:not(:empty))) #field-linkedin {
+  grid-row: 2;
 }
 
 
@@ -557,15 +580,32 @@ body.dark-mode.show-page-preview .resume-page:hover {
 .edu-header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: baseline;
+  gap: 8px;
 }
 
 .edu-left {
   flex: 1;
+  min-inline-size: 0;
 }
 
 .degree {
   color: var(--text-color);
+}
+
+.edu-right {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.edu-right .edu-date {
+  display: inline-block;
+  width: 2.6em;
+  margin-left: 4px;
+  text-align: right;
 }
 
 .edu-date {
@@ -578,9 +618,15 @@ body.dark-mode.show-page-preview .resume-page:hover {
   font-size: 8.5pt;
 }
 
+.edu-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
 .gpa {
   color: var(--accent-color);
-  margin-left: 6px;
+  margin-left: 3.5px;
 }
 
 /* Skills */
@@ -683,6 +729,7 @@ code {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  gap: 8px;
 }
 
 .job-title {
@@ -756,6 +803,21 @@ code {
 
 .project-title {
   color: var(--text-color);
+}
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.project-date {
+  color: var(--text-light);
+  text-align: right;
+  white-space: nowrap;
+  font-size: 8pt;
+  font-weight: 300;
 }
 
 /* Publications */
@@ -1259,14 +1321,31 @@ body.dark-mode .attribution code {
   .bullet-list li::before,
   .compact-list li::before {
     content: "• " !important;
+    white-space: pre !important;
     position: static !important;
-    display: inline !important;
+    display: inline-block !important;
+    width: 10px !important;
+    text-indent: 0 !important;
     margin: 0 !important;
   }
 
-  /* Ensure name elements flow inline with whitespace */
+  /* Ensure name and education right-column elements flow inline with whitespace */
   .name {
     display: inline-block !important;
+  }
+
+  .edu-right {
+    display: inline-block !important;
+    white-space: nowrap !important;
+  }
+
+  .edu-right .school,
+  .edu-right .edu-date {
+    vertical-align: middle !important;
+  }
+
+  .edu-right .edu-date {
+    margin-left: 1.5px !important;
   }
 
 }
@@ -1428,6 +1507,12 @@ body.dark-mode .dev-inspector-tooltip .tooltip-row {
     min-width: 0;
   }
 
+  .start-date {
+    font-weight: 400;
+    color: #000000;
+    margin-top: 2px;
+}
+
   /* Contact grid - make items wrap */
   .contact-grid {
     row-gap: 2px;
@@ -1440,14 +1525,15 @@ body.dark-mode .dev-inspector-tooltip .tooltip-row {
     text-overflow: ellipsis;
   }
 
-  .contact-item:nth-child(1),
-  .contact-item:nth-child(3) {
+  #field-phone,
+  #field-location {
     justify-self: stretch;
     text-align: left;
   }
 
-  .contact-item:nth-child(2),
-  .contact-item:nth-child(4) {
+  #field-website,
+  #field-email,
+  #field-linkedin {
     justify-self: stretch;
     text-align: right;
   }
@@ -1550,14 +1636,15 @@ body.dark-mode .dev-inspector-tooltip .tooltip-row {
     width: 100%;
   }
 
-  .contact-item:nth-child(1),
-  .contact-item:nth-child(3) {
+  #field-phone,
+  #field-location {
     justify-self: stretch;
     text-align: left;
   }
 
-  .contact-item:nth-child(2),
-  .contact-item:nth-child(4) {
+  #field-website,
+  #field-email,
+  #field-linkedin {
     justify-self: stretch;
     text-align: right;
   }
@@ -1608,13 +1695,15 @@ body.dark-mode .dev-inspector-tooltip .tooltip-row {
     margin-bottom: 10px;
   }
 
-  .exp-header {
+  .exp-header,
+  .project-header {
     flex-direction: column;
     align-items: flex-start;
     gap: 2px;
   }
 
-  .exp-date {
+  .exp-date,
+  .project-date {
     text-align: left;
   }
 
@@ -1684,10 +1773,12 @@ body.dark-mode .dev-inspector-tooltip .tooltip-row {
     text-overflow: unset;
   }
 
-  .zoomed .contact-item:nth-child(1),
-  .zoomed .contact-item:nth-child(2),
-  .zoomed .contact-item:nth-child(3),
-  .zoomed .contact-item:nth-child(4) {
+  .zoomed .contact-item,
+  .zoomed #field-phone,
+  .zoomed #field-location,
+  .zoomed #field-website,
+  .zoomed #field-email,
+  .zoomed #field-linkedin {
     grid-column: 1;
     grid-row: auto;
     justify-self: start;
@@ -1739,7 +1830,6 @@ body.dark-mode .dev-inspector-tooltip .tooltip-row {
 #field-website a {
   color: #555555 !important; /* Fallback */
   color: var(--text-light) !important;
-  font-family: 'Space Grotesk', sans-serif !important;
   font-size: 8pt !important;
   font-weight: 300 !important;
   text-decoration: underline !important; /* Underline by default */
@@ -1748,9 +1838,11 @@ body.dark-mode .dev-inspector-tooltip .tooltip-row {
   font-style: normal !important;
 }
 
-/* 2. Specific Exception for Phone Number (No Underline) */
+/* 2. Specific Exception for Phone Number (Space Grotesk, No Underline) */
+#field-phone,
 #field-phone a,
 #field-phone a:hover {
+  font-family: 'Space Grotesk', sans-serif !important;
   text-decoration: none !important;
 }
 
@@ -1782,6 +1874,7 @@ h2.section-title {
 /* 4. Match metadata (Dates/Location) to same style */
 .edu-date,
 .exp-date,
+.project-date,
 .location-text {
   font-size: 8pt !important;
   font-weight: 300 !important;

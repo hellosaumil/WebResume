@@ -1,2 +1,2 @@
-- **Infrastructure:** Python, Bash/Shell, Docker, Kubernetes (Rancher, GKE - Google Cloud), IBM LSF (HPC), Git/Gerrit, HTML/CSS/JS, Jenkins CI/CD
-- **Data:** FastAPI, RabbitMQ, Pydantic, Pandas, Redis, DuckDB, Parquet, PostgreSQL - **ML:** PyTorch, TensorFlow, PySpark, LangGraph, FastMCP
+- **Infra:** Python, Bash, Linux, Artifactory, Docker, Kubernetes (Rancher), AWS (EMR, EC2, S3), GCP (GKE, GCS), IBM LSF (HPC), Jenkins, Git/Gerrit, Jira
+- **Data:** FastAPI, Redis, RabbitMQ, PostgreSQL, DuckDB, Parquet, Pandas - **ML:** PyTorch, TensorFlow, Keras, PySpark, PyCUDA, LangGraph, FastMCP
