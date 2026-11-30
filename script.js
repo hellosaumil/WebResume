@@ -100,8 +100,9 @@ document.addEventListener('DOMContentLoaded', function () {
   // --- Specific Loaders ---
 
   async function loadSummary() {
-    const text = await fetchMarkdown('summary.md');
     const section = document.getElementById('summary-section');
+    if (!section) return;
+    const text = await fetchMarkdown('summary.md');
 
     // Clear existing summary text if it exists
     const existing = section.querySelector('.summary-text');
@@ -126,7 +127,8 @@ document.addEventListener('DOMContentLoaded', function () {
       'email': 'field-email',
       'location': 'field-location',
       'linkedin': 'field-linkedin',
-      'website': 'field-website'
+      'website': 'field-website',
+      'startdate': 'field-startdate'
     };
 
     for (const [key, id] of Object.entries(mapping)) {
@@ -157,20 +159,16 @@ document.addEventListener('DOMContentLoaded', function () {
     const sections = parseSections(text);
     const container = document.getElementById('education-section');
 
-    // Clear existing except title
-    const existingItems = container.querySelectorAll('.education-item');
-    existingItems.forEach(el => el.remove());
-
     sections.forEach(edu => {
-      const div = document.createElement('div');
+      const div = document.createElement('article');
       div.className = 'education-item';
       div.innerHTML = `
         <div class="edu-header">
-          <span class="degree title-1" contenteditable="true">${edu.degree || ''}</span>
-          <div class="edu-right" style="text-align: right;">
-            <span class="school title-2" contenteditable="true">${edu.school || ''}</span>
-            ${edu.gpa ? `<span class="gpa title-2-accent" contenteditable="true"> - ${edu.gpa}</span>` : ''}
-            ${edu.date ? `<span class="edu-date body-text" contenteditable="true" style="margin-left: 8px;">${edu.date}</span>` : ''}
+          <div class="edu-left">
+            <h3 class="degree title-1" contenteditable="true">${edu.degree || ''}</h3>${edu.gpa ? ` <span class="gpa title-2-accent" contenteditable="true">${edu.gpa}</span>` : ''}
+          </div>
+          <div class="edu-right">
+            <span class="school title-2" contenteditable="true">${edu.school ? edu.school + (edu.date ? ' ' : '') : ''}</span>${edu.date ? `<span class="edu-date body-text" contenteditable="true">${edu.date}</span>` : ''}
           </div>
         </div>
       `;
@@ -295,7 +293,7 @@ document.addEventListener('DOMContentLoaded', function () {
     sections.forEach(exp => {
       if (!exp.title) return; // Skip empty sections
 
-      const div = document.createElement('div');
+      const div = document.createElement('article');
       div.className = 'experience-item';
 
       // Generate company rows
@@ -313,7 +311,7 @@ document.addEventListener('DOMContentLoaded', function () {
             itemsHtml += '</ul>';
             inList = false;
           }
-          itemsHtml += `<div class="exp-subheading title-2" contenteditable="true">${parseMarkdownLinks(item.text)}</div>`;
+          itemsHtml += `<h4 class="exp-subheading title-2" contenteditable="true">${parseMarkdownLinks(item.text)}</h4>`;
         } else if (item.type === 'bullet') {
           if (!inList) {
             itemsHtml += '<ul class="bullet-list">';
@@ -337,7 +335,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       div.innerHTML = `
         <div class="exp-header">
-          <span class="job-title title-1" contenteditable="true">${parseMarkdownLinks(exp.title || '')}</span>
+          <h3 class="job-title title-1" contenteditable="true">${parseMarkdownLinks(exp.title || '')}</h3>
           <span class="exp-date body-text" contenteditable="true">${exp.date || ''}</span>
         </div>
         ${companyRows}
@@ -364,6 +362,7 @@ document.addEventListener('DOMContentLoaded', function () {
       lines.forEach(line => {
         const trimmed = line.trim();
         if (trimmed.startsWith('### ')) data.title = trimmed.replace('### ', '').trim();
+        else if (trimmed.startsWith('#### ')) data.date = trimmed.replace('#### ', '').trim();
         else if (trimmed.startsWith('##### ')) data.tech = trimmed.replace('##### ', '').replace(/^\*(.*)\*$/, '$1').trim();
         else if (trimmed.startsWith('- ')) data.content.push(trimmed);
       });
@@ -373,7 +372,7 @@ document.addEventListener('DOMContentLoaded', function () {
     sections.forEach(proj => {
       if (!proj.title) return;
 
-      const div = document.createElement('div');
+      const div = document.createElement('article');
       div.className = 'project-item';
 
       const bullets = proj.content
@@ -381,7 +380,10 @@ document.addEventListener('DOMContentLoaded', function () {
         .join('');
 
       div.innerHTML = `
-        <div class="project-title title-1" contenteditable="true">${parseMarkdownLinks(proj.title || '')}</div>
+        <div class="project-header">
+          <h3 class="project-title title-1" contenteditable="true">${parseMarkdownLinks(proj.title || '')}</h3>
+          ${proj.date ? `<span class="project-date body-text" contenteditable="true">${proj.date}</span>` : ''}
+        </div>
         <div class="tech-stack title-3-italic" contenteditable="true">${proj.tech || ''}</div>
         <ul class="bullet-list">
           ${bullets}
@@ -409,11 +411,13 @@ document.addEventListener('DOMContentLoaded', function () {
   const SETTINGS_KEY = 'resume-settings';
   const settings = JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {
     pagePreview: true,
-    cssInspector: true,
+    cssInspector: false,
     darkMode: window.matchMedia('(prefers-color-scheme: dark)').matches,
     editMode: false,
     privacyMode: false
   };
+  settings.cssInspector = false;
+  settings.editMode = false;
 
   function saveSettings() {
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
