@@ -1,3 +1,11 @@
+### [JobPostHighlights: Hybrid AI & System One Scoring](https://github.com/hellosaumil/JobPostHighlightsExtension)
+#### Sep 2026
+
+- Built a `Chrome sidebar extension` evaluating job fit via `extraction & decision stages` using `Prompt API` (Gemini Nano), `Ollama`, cloud `Gemini` models.
+
+- Scored extracted facts on a `0–5 rubric` via `System One` family of `decision models` (`gemini-decision-1`, `tev1:0.8b`) in one pass at `~0 output tokens`.
+
+---
 ### [Agricultural Terrains Image Classification on Satellite Imagery](https://github.com/hellosaumil/deepsat-aws-emr-pyspark)
 #### May 2019
 
@@ -10,11 +18,3 @@
 
 - Built an end-to-end `RNN` pipeline in `TensorFlow`/`Keras` on `[TIMIT](https://catalog.ldc.upenn.edu/LDC93S1)` and `[TIDIGITS](https://catalog.ldc.upenn.edu/LDC93S10)` spectrograms, with a custom padded batch generator and `Masking`.
 - Scaled training on `AWS EC2` from `2.75 hrs` to `~45s` per epoch; grid search tuned a `2-layer LSTM` to `~64% accuracy` under `Stratified K-Fold`.
-
-
----
-### [GPU-Accelerated Face Recognition & Tracking on Real-Time HD Video](https://drive.google.com/open?id=0B9gQb-9dKj0ubWVWWjFLQWJqRnM)
-#### May 2016
-
-- Engineered real-time HD face recognition with incremental `IPCA+LDA` and `frame-skipping`, reaching `94.67% accuracy` on open-sourced `SEAS-FR-DB`.
-- Accelerated training by `24%` on `NVIDIA GPGPUs` via `PyCUDA`, with `34.3% power savings` over `CPU-only` runs on a low-end `GeForce 525M`.
