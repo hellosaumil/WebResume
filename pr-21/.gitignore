@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+
+# IDEs & Editors
+.idea/
+.vscode/
+
+# AI Agents
+.agents/
+.claude/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Test & Build Outputs
+test/exports/
+test/out/
+*_raw
+
