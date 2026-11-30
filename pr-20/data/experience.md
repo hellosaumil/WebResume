@@ -2,7 +2,7 @@
 
 ### [Qualcomm](https://www.qualcomm.com/snapdragon/overview) - San Diego, CA
 
-#### 2024 - Present
+#### 2021 - Present
 
 ##### Large-Scale Validation Platform and Agentic Tooling
 
