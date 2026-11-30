@@ -160,12 +160,12 @@ document.addEventListener('DOMContentLoaded', function () {
     const container = document.getElementById('education-section');
 
     sections.forEach(edu => {
-      const div = document.createElement('div');
+      const div = document.createElement('article');
       div.className = 'education-item';
       div.innerHTML = `
         <div class="edu-header">
           <div class="edu-left">
-            <span class="degree title-1" contenteditable="true">${edu.degree || ''}</span>${edu.gpa ? ` <span class="gpa title-2-accent" contenteditable="true">${edu.gpa}</span>` : ''}
+            <h3 class="degree title-1" contenteditable="true">${edu.degree || ''}</h3>${edu.gpa ? ` <span class="gpa title-2-accent" contenteditable="true">${edu.gpa}</span>` : ''}
           </div>
           <div class="edu-right">
             <span class="school title-2" contenteditable="true">${edu.school ? edu.school + (edu.date ? ' ' : '') : ''}</span>${edu.date ? `<span class="edu-date body-text" contenteditable="true">${edu.date}</span>` : ''}
@@ -293,7 +293,7 @@ document.addEventListener('DOMContentLoaded', function () {
     sections.forEach(exp => {
       if (!exp.title) return; // Skip empty sections
 
-      const div = document.createElement('div');
+      const div = document.createElement('article');
       div.className = 'experience-item';
 
       // Generate company rows
@@ -311,7 +311,7 @@ document.addEventListener('DOMContentLoaded', function () {
             itemsHtml += '</ul>';
             inList = false;
           }
-          itemsHtml += `<div class="exp-subheading title-2" contenteditable="true">${parseMarkdownLinks(item.text)}</div>`;
+          itemsHtml += `<h4 class="exp-subheading title-2" contenteditable="true">${parseMarkdownLinks(item.text)}</h4>`;
         } else if (item.type === 'bullet') {
           if (!inList) {
             itemsHtml += '<ul class="bullet-list">';
@@ -335,7 +335,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       div.innerHTML = `
         <div class="exp-header">
-          <span class="job-title title-1" contenteditable="true">${parseMarkdownLinks(exp.title || '')}</span>
+          <h3 class="job-title title-1" contenteditable="true">${parseMarkdownLinks(exp.title || '')}</h3>
           <span class="exp-date body-text" contenteditable="true">${exp.date || ''}</span>
         </div>
         ${companyRows}
@@ -372,7 +372,7 @@ document.addEventListener('DOMContentLoaded', function () {
     sections.forEach(proj => {
       if (!proj.title) return;
 
-      const div = document.createElement('div');
+      const div = document.createElement('article');
       div.className = 'project-item';
 
       const bullets = proj.content
@@ -381,7 +381,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       div.innerHTML = `
         <div class="project-header">
-          <div class="project-title title-1" contenteditable="true">${parseMarkdownLinks(proj.title || '')}</div>
+          <h3 class="project-title title-1" contenteditable="true">${parseMarkdownLinks(proj.title || '')}</h3>
           ${proj.date ? `<span class="project-date body-text" contenteditable="true">${proj.date}</span>` : ''}
         </div>
         <div class="tech-stack title-3-italic" contenteditable="true">${proj.tech || ''}</div>

@@ -33,13 +33,17 @@ def extract_text(pdf_path):
             layout_pages.append(page.extract_text() or "")
 
         runs = []
-        page.extract_text(visitor_text=lambda t, cm, tm, font, sz: runs.append((t, tm[4], tm[5])))
-        raw_parts, prev_y = [], None
-        for text, x, y in runs:
-            if y != 0 and prev_y is not None and (y - prev_y) >= 28.0:
-                raw_parts.append("\n")
+        page.extract_text(visitor_text=lambda t, cm, tm, font, sz: runs.append((t, tm[4], tm[5], sz)))
+        raw_parts, prev_y, line_max_sz = [], None, 0.0
+        for text, x, y, sz in runs:
             if y != 0:
-                prev_y = y
+                if prev_y is not None and line_max_sz > 0 and (y - prev_y) >= line_max_sz * 1.9:
+                    raw_parts.append("\n")
+                if prev_y is None or abs(y - prev_y) >= 1.0:
+                    prev_y = y
+                    line_max_sz = sz if text.strip() else 0.0
+                elif text.strip() and sz > line_max_sz:
+                    line_max_sz = sz
             raw_parts.append(text)
         flat_pages.append("".join(raw_parts).replace("→  ", "→ "))
 
