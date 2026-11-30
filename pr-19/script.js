@@ -411,11 +411,13 @@ document.addEventListener('DOMContentLoaded', function () {
   const SETTINGS_KEY = 'resume-settings';
   const settings = JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {
     pagePreview: true,
-    cssInspector: true,
+    cssInspector: false,
     darkMode: window.matchMedia('(prefers-color-scheme: dark)').matches,
     editMode: false,
     privacyMode: false
   };
+  settings.cssInspector = false;
+  settings.editMode = false;
 
   function saveSettings() {
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
