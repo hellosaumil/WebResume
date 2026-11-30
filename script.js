@@ -227,20 +227,38 @@ document.addEventListener('DOMContentLoaded', function () {
 
   async function loadPublications() {
     const text = await fetchMarkdown('publications.md');
-    const items = parseList(text);
     const container = document.getElementById('publications-section');
 
     // Clear existing except title
     const existing = container.querySelector('.compact-list');
     if (existing) existing.remove();
 
+    const items = [];
+    text.split('\n').forEach(line => {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed === '---') return;
+      if (trimmed.startsWith('-')) {
+        items.push({ text: trimmed.replace(/^-\s*/, '').trim(), date: '' });
+      } else if (/^#{3,4}\s+/.test(trimmed)) {
+        const date = trimmed.replace(/^#{3,4}\s+/, '').trim();
+        if (items.length > 0 && !items[items.length - 1].date) {
+          items[items.length - 1].date = date;
+        }
+      }
+    });
+
     const ul = document.createElement('ul');
     ul.className = 'compact-list';
 
     items.forEach(item => {
       const li = document.createElement('li');
-      li.contentEditable = true;
-      li.innerHTML = parseMarkdownLinks(item);
+      if (item.date) {
+        li.className = 'pub-item';
+        li.innerHTML = `<span class="pub-text" contenteditable="true">${parseMarkdownLinks(item.text)}</span><span class="pub-date body-text" contenteditable="true">${item.date}</span>`;
+      } else {
+        li.contentEditable = true;
+        li.innerHTML = parseMarkdownLinks(item.text);
+      }
       ul.appendChild(li);
     });
     container.appendChild(ul);
