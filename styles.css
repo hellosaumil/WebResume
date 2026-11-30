@@ -590,6 +590,7 @@ body.dark-mode .start-date {
 }
 
 .degree {
+  display: inline;
   color: var(--text-color);
 }
 
